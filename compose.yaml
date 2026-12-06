@@ -1,0 +1,13 @@
+services:
+  fridge:
+    build: .
+    ports:
+      - '127.0.0.1:8000:8000'
+    environment:
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.1-flash-lite}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      FRIDGE_PASSWORD: ${FRIDGE_PASSWORD:-}
+    volumes:
+      - fridge_data:/data
+volumes:
+  fridge_data:
